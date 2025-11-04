@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lil Fogees Guessing Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="game-wrapper">
+    <header class="game-header">
+      <h1>Who's That Lil Fogee?</h1>
+      <p>Match the Lil PfP to the correct Fogee.</p>
+    </header>
+
+    <div id="game-card">
+      <div class="progress-tracker">
+        <div id="progress-fill"></div>
+      </div>
+      <div id="round-info">Round 1 of 10</div>
+      
+      <div class="pfp-display">
+        <img id="pfp-image" src="" alt="Profile Picture">
+      </div>
+      
+      <div id="choices-container">
+        </div>
+    </div>
+
+    <div id="summary-screen" class="hidden">
+      <h2>Game Complete!</h2>
+      <div id="summary-score">You scored 0/10</div>
+      <p id="summary-message">Great job!</p>
+      
+      <h3>Your Answers:</h3>
+      <div id="summary-list">
+        </div>
+      
+      <button id="play-again-btn" class="choice-button">Play Again</button>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+/* Basic Setup */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* --- REPLACED CODE --- */
+  /* This sets your image as the background */
+  background-image: url("images/background image.jpg"); 
+  
+  /* These lines make sure it covers the whole screen nicely */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* This ensures it stays in place when content is long */
+  background-attachment: fixed; 
+  /* --- END REPLACED CODE --- */
+
+  color: #f0f0f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  box-sizing: border-box;
+}
+#game-wrapper {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.game-header h1 {
+  font-size: 2.5rem;
+  margin: 0;
+  /* Neon Sky Blue */
+  color: #00e5ff; 
+  /* Glow + Dark shadow for readability */
+  text-shadow: 0 0 6px #00e5ff, 0 0 10px #00e5ff, 0 2px 4px rgba(0,0,0,0.7);
+}
+.game-header p {
+  font-size: 1.1rem;
+  /* Neon Sky Blue (Matches the title) */
+  color: #00e5ff; 
+  font-weight: 500; /* Makes it a bit stronger */
+  margin-bottom: 2rem;
+  /* Glow + Dark shadow for readability */
+  text-shadow: 0 0 4px #00e5ff, 0 2px 4px rgba(0, 0, 0, 0.8); 
+}
+
+/* Solid Orange Card Styling */
+#game-card,
+#summary-screen {
+  /* This is a solid, deep orange */
+  background-color: #d84315; 
+  border-radius: 20px;
+  padding: 2rem;
+  /* A strong dark border to make it stand out */
+  border: 3px solid #3e2723; 
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Progress Bar */
+.progress-tracker {
+  width: 100%;
+  height: 10px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+#progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #8a2be2, #ad88ff);
+  transition: width 0.4s ease;
+}
+#round-info {
+  font-size: 1rem;
+  color: #c0c0c0;
+  margin-bottom: 1.5rem;
+}
+
+/* PFP Display */
+.pfp-display {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 1.5rem auto;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+#pfp-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Choice Buttons */
+#choices-container {
+  display: flex;
+  flex-direction: column; /* Changed from row to column */
+  gap: 0.8rem;
+}
+.choice-button {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.choice-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+.choice-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* New Answer State Classes */
+.choice-button.correct-answer {
+  background: linear-gradient(90deg, #11998e, #38ef7d);
+  border-color: #38ef7d;
+}
+.choice-button.wrong-answer {
+  background: linear-gradient(90deg, #cb2d3e, #ef473a);
+  border-color: #ef473a;
+}
+
+/* Summary Screen */
+.hidden {
+  display: none;
+}
+#summary-screen h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+#summary-score {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #ad88ff;
+  margin-bottom: 0.5rem;
+}
+#summary-message {
+  font-size: 1.1rem;
+  color: #c0c0c0;
+  margin-bottom: 2rem;
+}
+
+/* New Results List Style */
+#summary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-height: 300px;
+  overflow-y: auto;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+.summary-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.8rem;
+  border-radius: 8px;
+}
+.summary-item img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.summary-info {
+  flex-grow: 1;
+}
+.summary-item.correct .summary-info {
+  color: #38ef7d;
+}
+.summary-item.incorrect .summary-info {
+  color: #ef473a;
+}
+.summary-item .user-choice {
+  font-size: 0.9rem;
+  color: #c0c0c0;
+}
+
+#play-again-btn {
+  background: #8a2be2;
+  border: none;
+}
+#play-again-btn:hover {
+  background: #9a4be2;
+}
+
+/* Responsive for small screens */
+@media (max-width: 500px) {
+  #game-card, #summary-screen {
+    padding: 1.5rem;
+  }
+  .game-header h1 {
+    font-size: 2rem;
+  }
+  .pfp-display {
+    width: 150px;
+    height: 150px;
+  }
+  .choice-button {
+    padding: 0.8rem;
+    font-size: 1rem;
+  }
+}
